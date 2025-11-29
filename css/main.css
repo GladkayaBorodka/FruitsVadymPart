@@ -1,0 +1,698 @@
+/* =========================================
+   GLOBAL VARIABLES & RESET
+   ========================================= */
+:root {
+    --main-color: #AE1332; 
+    --bg-pink: #ffb4bb;    
+    --color-text-light: #FFFFFF;
+    --color-green-button: #9DC162;
+    --color-input-border: rgba(255, 255, 255, 0.3);
+    --font-main: sans-serif; 
+}
+
+body {
+    font-family: var(--font-main);
+    margin: 0;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* =========================================
+   FRUITS SECTION
+   ========================================= */
+.fruits {
+    background-color: #AE1332; 
+    color: #ffffff; 
+    padding: 100px 0;
+}
+
+.fruits__container {
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 0 15px;
+}
+
+.fruits__title {
+    text-align: center;
+    font-size: 40px; 
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    margin-top: 0;
+}
+
+.fruits__description {
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 650px; 
+    margin: 0 auto 44px; 
+}
+
+.fruits__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 24px; 
+}
+
+/* --- Fruit Card --- */
+.fruits__card {
+    border-radius: 20px; 
+    padding: 24px; 
+    display: flex;
+    flex-direction: column; 
+    color: #ffffff; 
+}
+
+.fruits__card-title {
+    font-size: 32px; 
+    font-weight: bold;
+    margin: 0 0 5px 0;
+}
+
+.fruits__card-subtitle {
+    font-size: 18px; 
+    opacity: 0.8; 
+    margin: 0;
+}
+
+.fruits__card-image {
+    max-width: 90%; 
+    height: 200px; 
+    object-fit: contain; 
+    align-self: center; 
+    margin: 15px 0; 
+}
+
+.fruits__card-price {
+    border: none;
+    font-family: inherit; 
+    text-align: left; 
+    cursor: pointer;
+    display: inline-block; 
+    width: fit-content; 
+    background-color: #ffffff;
+    color: #AE1332; 
+    padding: 12px 21px; 
+    border-radius: 20px; 
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+    margin-top: auto; 
+}
+
+.fruits__card-price:hover {
+    background-color: #f0f0f0;
+}
+
+/* Colors Modifiers */
+.fruits__card--strawberry { background-color: #F8766B; }
+.fruits__card--banana { background-color: #EDD251; }
+.fruits__card--watermelon { background-color: #9DC262; }
+.fruits__card--lime { background-color: #BFD663; }
+.fruits__card--apple { background-color: #E93F29; }
+.fruits__card--peach { background-color: #DB4F4B; }
+.fruits__card--plums { background-color: #9B5366; }
+.fruits__card--orange { background-color: #F47F4C; }
+.fruits__card--kiwi { background-color: #98B37E; }
+
+/* Order Button */
+.fruits__order-wrapper {
+    text-align: center; 
+    margin-top: 40px; 
+}
+
+.fruits__order-btn {
+    background-color: #6BB155;
+    color: #ffffff;
+    border: none;
+    border-radius: 50%; 
+    width: 100px; 
+    height: 100px; 
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.fruits__order-btn:hover {
+    background-color: #5a9a4a;
+}
+
+/* --- FRUITS ADAPTIVE (Tablet & Mobile) --- */
+@media (max-width: 900px) {
+    .fruits { padding: 50px 0; }
+    .fruits__title { font-size: 28px; }
+    .fruits__list {
+        grid-template-columns: 1fr; /* 1 колонка */
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    .fruits__card { padding: 20px; }
+    .fruits__card-image { height: 180px; }
+}
+
+
+/* =========================================
+   COVERED SECTION
+   ========================================= */
+.covered {
+    background-color: var(--main-color);
+    padding: 80px 32px 60px 32px; 
+    text-align: center;
+    overflow: hidden;
+    color: var(--color-text-light);
+}
+
+.covered__container {
+    max-width: 1216px; 
+    margin: 0 auto;
+}
+
+.covered__title {
+    color: var(--color-text-light);
+    font-size: 64px;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.1;
+    position: relative; 
+    z-index: 10;
+    margin-bottom: -43px;
+    margin-top: 0;
+}
+
+.covered__images {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1216px;
+    margin: 0 auto 50px auto; 
+    position: relative;
+    z-index: 1;
+}
+
+.covered__image-wrapper {
+    overflow: hidden;
+    border-radius: 20px;
+    width: 100%;
+}
+
+.covered__image-wrapper--melon {
+    max-width: 792px;
+    height: 502px;
+}
+.covered__image-wrapper--blueberries {
+    max-width: 400px;
+    height: 502px;
+}
+
+.covered__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.covered__description {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 auto 40px auto;
+    max-width: 650px;
+}
+
+/* Form */
+.covered__form {
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto;
+    height: 48px;
+}
+
+.covered__input {
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    border: 1px solid var(--color-input-border);
+    border-radius: 50px;
+    padding: 0 140px 0 30px;
+    font-size: 18px;
+    color: var(--color-text-light);
+    outline: none;
+    box-sizing: border-box;
+}
+
+.covered__input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.covered__button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 130px;
+    background-color: var(--color-green-button);
+    color: var(--color-text-light);
+    border: none;
+    border-radius: 50px;
+    font-size: 18px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: filter 0.2s ease;
+}
+
+.covered__button:hover {
+    filter: brightness(1.1);
+}
+
+/* --- COVERED ADAPTIVE --- */
+@media (max-width: 900px) {
+    .covered { padding: 50px 20px; }
+    .covered__title { font-size: 32px; margin-bottom: 20px; }
+    .covered__images { flex-direction: column; gap: 15px; }
+    .covered__image-wrapper { height: auto; max-height: 300px; max-width: 100%; }
+    .covered__form { max-width: 100%; }
+    .covered__input { width: 100%; padding-right: 110px; }
+    .covered__button { width: 100px; }
+}
+
+
+.footer {
+    padding: 80px 32px;
+    background-color: #FFFFFF;
+}
+
+.footer__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 300px;
+}
+
+.footer__brand-image {
+    width: 100%;
+    height: auto;
+    background-color: var(--bg-pink);
+    border-radius: 100px;
+    display: block;
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+.footer__logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--main-color);
+    font-weight: bold;
+    font-size: 18px;
+    text-transform: uppercase;
+}
+
+.footer__nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 20px;
+}
+
+.footer__nav-link {
+    text-decoration: none;
+    color: var(--main-color);
+    font-weight: 500;
+    font-size: 16px;
+    transition: opacity 0.3s;
+}
+
+.footer__nav-link:hover {
+    opacity: 0.7;
+}
+
+.footer__right-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 30px;
+    text-align: right;
+}
+
+.footer__social-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 20px;
+    justify-content: flex-end;
+}
+
+.footer__social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--main-color);
+    border-radius: 12px;
+    background-color: transparent;
+    transition: background-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.footer__social-icon {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+.footer__social-link:hover {
+    background-color: #FFE5E7;
+}
+
+.footer__contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer__contact-phone {
+    text-decoration: none;
+    color: var(--main-color);
+    font-size: 20px;
+    font-weight: normal;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.footer__contact-address {
+    color: var(--main-color);
+    font-size: 18px;
+    line-height: 1.4;
+    font-style: normal;
+}
+
+@media (max-width: 900px) {
+    .footer { padding: 40px 20px; }
+    
+    .footer__container { 
+        flex-direction: column; 
+        align-items: center; 
+        text-align: center; 
+        gap: 40px; 
+    }
+    
+    .footer__brand { width: 100%; margin-bottom: 0; }
+    
+    .footer__nav-list { 
+        flex-direction: column; 
+        gap: 15px; 
+        align-items: center;
+    }
+    
+    .footer__right-side { 
+        align-items: center; 
+        text-align: center; 
+        width: 100%; 
+    }
+    
+    .footer__social-list { 
+        justify-content: center; 
+    }
+}
+
+/* =========================================
+   MODAL STYLES (FINAL ADAPTIVE)
+   ========================================= */
+
+/* Backdrop */
+.backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    overflow-y: auto; 
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Для зручного скролу на мобільному */
+    padding: 20px;
+}
+
+.backdrop.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Base Modal Container */
+.modal {
+    position: relative;
+    background-color: #fff;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 900px;
+    padding: 40px;
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.2);
+    transform: scale(1);
+    transition: transform 0.3s ease;
+    margin-top: auto;
+    margin-bottom: auto;
+    /* ВАЖЛИВО ДЛЯ ПЛАНШЕТА: Обрізає дівчину */
+    overflow: hidden; 
+}
+
+.backdrop.is-hidden .modal { transform: scale(0.9); }
+
+/* Close Button */
+.modal__close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+/* Titles */
+.modal__title {
+    font-size: 32px;
+    font-weight: bold;
+    color: #AE1332;
+    text-transform: uppercase;
+    text-align: left;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+/* --- MODAL 1: ORDER --- */
+
+/* Baskets Grid (Desktop Base) */
+.modal__baskets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Basket Card */
+.basket-card {
+    position: relative;
+    border-radius: 20px;
+    padding: 20px;
+    height: 280px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    transition: transform 0.2s;
+    text-align: left;
+}
+.basket-card:hover { transform: translateY(-5px); }
+
+.basket-card--strawberry { background-color: #F8766B; }
+.basket-card--apple { background-color: #EDD251; }
+.basket-card--fruits { background-color: #9DC262; }
+
+/* Checkbox */
+.basket-card__input { display: none; }
+.basket-card__checkbox-visual {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255,255,255,0.6);
+    border-radius: 4px;
+    z-index: 2;
+}
+.basket-card__input:checked + .basket-card__checkbox-visual {
+    background-color: #fff; border-color: #fff;
+}
+.basket-card__input:checked + .basket-card__checkbox-visual::after {
+    content: '✓'; position: absolute; color: #AE1332; font-size: 16px; font-weight: bold; top: -2px; left: 2px;
+}
+
+.basket-card__info { margin-bottom: 10px; }
+.basket-card__title { color: #fff; font-size: 18px; margin: 0; }
+.basket-card__subtitle { color: rgba(255,255,255,0.8); margin: 5px 0 0 0; font-size: 14px; }
+.basket-card__img {
+    width: 70%;
+    max-height: 150px;
+    align-self: center;
+    object-fit: contain;
+    margin-top: auto;
+}
+
+/* Form (Desktop Base) */
+.modal__form {
+    max-width: 55%; 
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    position: relative;
+    z-index: 5;
+}
+
+.modal__input {
+    width: 100%; height: 50px; border: 1px solid #ccc; border-radius: 25px; padding: 0 20px; font-size: 16px; outline: none; box-sizing: border-box; font-family: inherit;
+}
+.modal__input--textarea { height: 120px; padding: 15px 20px; resize: none; border-radius: 20px; }
+.modal__input::placeholder { color: #999; }
+
+.modal__submit-btn {
+    width: 120px; height: 50px; background-color: #9DC262; color: #fff; border: none; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px;
+}
+
+/* Decoration Image (Girl) - Desktop Base */
+.modal__decoration-img {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 45%;
+    max-width: 380px;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 1;
+}
+
+
+/* --- MODAL ADAPTIVE LOGIC --- */
+
+/* TABLET VIEW (Обрізка дівчини) */
+@media (max-width: 900px) {
+    .modal { padding: 30px 20px; }
+    .modal__title { font-size: 28px; }
+    /* Дівчина обрізається сама завдяки overflow: hidden на .modal */
+}
+
+/* MOBILE VIEW (Дівчини немає, картки горизонтальні) */
+@media (max-width: 600px) {
+    .modal { padding: 25px 20px; }
+    .modal__title { font-size: 24px; margin-bottom: 20px; text-align: center; }
+
+    /* Ховаємо дівчину */
+    .modal__decoration-img { display: none; }
+
+    /* Форма на всю ширину */
+    .modal__form { max-width: 100%; }
+
+    /* Перебудова карток */
+    .modal__baskets {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .basket-card {
+        flex-direction: row; /* Горизонтально */
+        align-items: center; 
+        justify-content: space-between;
+        height: auto;
+        padding: 15px 20px;
+        text-align: left;
+    }
+
+    .basket-card__info {
+        margin-bottom: 0;
+        margin-right: 20px;
+    }
+    
+    .basket-card__img {
+        width: 80px; 
+        height: 80px;
+        align-self: center;
+        margin-top: 0;
+    }
+
+    .basket-card__checkbox-visual {
+        top: 10px;
+        right: 10px;
+    }
+
+    .basket-card__title { font-size: 18px; }
+    .basket-card__subtitle { font-size: 14px; }
+}
+
+
+/* =========================================
+   MODAL 2: THANK YOU (ВИПРАВЛЕНО ЦЕНТРУВАННЯ МАЛИНИ)
+   ========================================= */
+.modal--thanks {
+    background-color: #D3364E;
+    text-align: center;
+    max-width: 500px;
+    padding: 60px 40px;
+    color: #fff;
+}
+/* ВИПРАВЛЕННЯ: Додано margin: 0 auto для центрування блокового елемента */
+.modal__thanks-img { 
+    width: 150px; 
+    margin-bottom: 20px; 
+    display: block; /* Забезпечуємо, що це блоковий елемент */
+    margin-left: auto; /* Центрування */
+    margin-right: auto; /* Центрування */
+}
+.modal__title--white { color: #fff; text-align: center; margin-bottom: 15px; }
+.modal__text { font-size: 16px; line-height: 1.5; margin: 0; opacity: 0.9; }
+
+@media (max-width: 600px) {
+    .modal--thanks { padding: 40px 20px; }
+    .modal__thanks-img { width: 120px; }
+}
